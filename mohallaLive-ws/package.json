@@ -4,12 +4,14 @@
   "license": "MIT",
   "scripts": {},
   "private": true,
-  "dependencies": {},
   "devDependencies": {
+    "@angular-devkit/core": "~22.2.0",
+    "@nx/angular": "^24.1.0",
     "@nx/js": "24.1.0",
     "@nx/workspace": "24.1.0",
     "nx": "24.1.0",
     "typescript": "~6.0.3"
   },
-  "packageManager": "npm@11.20.0"
+  "packageManager": "npm@11.20.0",
+  "dependencies": {}
 }
