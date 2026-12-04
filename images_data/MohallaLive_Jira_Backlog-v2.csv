@@ -1,0 +1,38 @@
+Issue ID,Parent,Issue Type,Summary,Labels,Story Points,Description
+1,,Epic,"EPIC-1: Monorepo, DevOps & Spatial Database Foundation",devops,21,"Set up the Nx monorepo, CI/CD pipeline, MongoDB cluster with 2dsphere/TTL indexes, ward GeoJSON data, NestJS RBAC foundation, and Angular PWA shell."
+2,,Epic,EPIC-2: Core Hyperlocal Feed & GPS Location Engine,frontend-angular backend-nestjs,23,"Deliver GPS location detection, manual ward/locality fallback selector, MongoDB $geoNear feed API with 100m grid snapping, dynamic radius slider, and category filters."
+3,,Epic,EPIC-3: Citizen Reporting & Media Privacy Pipeline,frontend-angular backend-nestjs,23,"Build citizen story submission flow, S3/Cloudflare R2 pre-signed uploads, Sharp EXIF metadata stripping worker, story ingestion API, and rate limiting."
+4,,Epic,"EPIC-4: Interactive Map, Verification & Moderation",frontend-angular backend-nestjs,29,"Implement Mapbox GL JS clustering map view, map/feed toggle, proximity-validated (<500m) status voting, duplicate detection (<200m / <30m), and moderation dashboard."
+5,,Epic,EPIC-5: Geofenced Alerts & High-Scale Caching,frontend-angular backend-nestjs devops,31,"Implement FCM web push service worker, admin polygon drawing tool, geofenced push broadcast dispatcher ($geoIntersects), Redis Geohash/H3 spatial cache, and K6 load testing."
+6,,Epic,EPIC-6: Multilingual Localization & Audio Briefs,frontend-angular backend-nestjs,17,"Add English, Hindi, and Marathi UI localization, persistent language switcher, and Text-to-Speech (TTS) audio brief player."
+101,1,Task,MOH-101: Initialize Nx Monorepo & CI/CD,devops,3,"Acceptance Criteria: Nx workspace configured with Angular 18+ and NestJS apps; GitHub Actions lint, test, and build passing."
+102,1,Task,MOH-102: MongoDB Cluster & 2dsphere Indexes,db-mongodb,5,"Acceptance Criteria: 2dsphere and TTL index migrations verified on news_articles, incident_verifications, and geofenced_alerts."
+103,1,Task,MOH-103: Seed Ward & Locality GeoJSON,db-mongodb,3,Acceptance Criteria: Municipal ward boundaries seeded and verified via spatial query containment tests.
+104,1,Story,MOH-104: NestJS Base Service & JWT/RBAC,backend-nestjs,5,"Acceptance Criteria: JWT auth guards and roles decorators (Guest, Citizen, Moderator, Admin) enforce endpoint permissions."
+105,1,Story,MOH-105: Angular PWA Shell & Tailwind,frontend-angular,5,"Acceptance Criteria: Standalone layout, Tailwind typography/colors configured, Angular service worker manifest initialized."
+106,2,Story,MOH-106: HTML5 Geolocation & Signal State,frontend-angular,3,Acceptance Criteria: Reactive location signal triggers on GPS fix; handles error states and prompts gracefully.
+107,2,Story,MOH-107: Manual Locality Fallback Selector,frontend-angular,3,Acceptance Criteria: Search bar allows selection of municipal wards when GPS is denied or user searches remotely.
+108,2,Story,MOH-108: Implement /api/v1/feed with $geoNear,backend-nestjs,8,Acceptance Criteria: Returns paginated news articles within radius_km sorted by critical urgency and proximity.
+109,2,Task,MOH-109: Server-Side Coordinate Grid Snapping,backend-nestjs,3,Acceptance Criteria: Snaps incoming read coordinates to ~100m grid cells before spatial query execution to preserve privacy.
+110,2,Story,MOH-110: Dynamic Radius Slider UI,frontend-angular,3,"Acceptance Criteria: Slider allows switching between 1 km, 5 km, and 15 km with immediate reactive feed re-fetching."
+111,2,Story,MOH-111: Category & Urgency Filter Bar,frontend-angular,3,"Acceptance Criteria: Filter pills for Emergency, Civic, Traffic, Crime, and Events dynamically update URL query params."
+201,3,Story,MOH-201: Citizen Story Submission Form,frontend-angular,5,"Acceptance Criteria: Responsive drawer with reactive forms for headline, category, body, media upload, and GPS map pin."
+202,3,Story,MOH-202: Media Upload & S3 Pre-Signed URLs,backend-nestjs,5,Acceptance Criteria: Generates secure pre-signed PUT URLs for S3/R2 with content-type and size constraints (< 10 MB).
+203,3,Task,MOH-203: EXIF Metadata Sanitization Worker,backend-nestjs,5,"Acceptance Criteria: Sharp pipeline strips GPS coordinates, camera serial numbers, and device tags before CDN caching."
+204,3,Story,MOH-204: Story Ingestion API & Validation,backend-nestjs,5,"Acceptance Criteria: Validates GeoJSON coordinates, assigns ward/locality via spatial lookup, and sets initial pending status."
+205,3,Task,MOH-205: Write API Rate Limiting,backend-nestjs tech-debt,3,Acceptance Criteria: Throttler module enforces max 3 report submissions per 10 minutes per IP/User.
+206,4,Story,MOH-206: Mapbox GL JS Map & Clustering,frontend-angular,8,"Acceptance Criteria: Interactive vector map renders urgency-coded markers, supports zoom clustering, and binds to active feed."
+207,4,Story,MOH-207: Map vs. Feed Toggle View,frontend-angular,3,"Acceptance Criteria: Seamless view switching maintaining state, active filters, and scroll position."
+208,4,Story,MOH-208: Proximity Verification API (< 500m),backend-nestjs,5,Acceptance Criteria: Calculates voter distance to article coordinate; rejects votes > 500m with 403 Forbidden; increments counters.
+209,4,Story,MOH-209: Crowdsourced Verification Widget,frontend-angular,3,Acceptance Criteria: Renders Still Happening / Resolved buttons enabled only when GPS distance <= 500m.
+210,4,Story,MOH-210: Deduplication Detection Engine,backend-nestjs,5,Acceptance Criteria: Queries candidate duplicates within 200m and 30 minutes in same category; associates them for review.
+211,4,Story,MOH-211: Moderation Queue Dashboard,frontend-angular,5,"Acceptance Criteria: Moderators can approve, reject, edit, or merge candidate duplicate reports side-by-side."
+301,5,Story,MOH-301: FCM Web Push Service Worker,frontend-angular,5,"Acceptance Criteria: Registers FCM push token, manages opt-in prompts, and handles foreground/background push payloads."
+302,5,Story,MOH-302: Admin Polygon Drawing Tool,frontend-angular,5,Acceptance Criteria: Mapbox Draw polygon editor exports GeoJSON polygon with point validation for alert targeting.
+303,5,Story,MOH-303: Geofenced Broadcast Dispatcher,backend-nestjs,8,Acceptance Criteria: Executes $geoIntersects against indexed devices/ward subscriptions and dispatches high-priority FCM notifications.
+304,5,Task,MOH-304: Redis Geohash/H3 Spatial Cache,backend-nestjs,8,Acceptance Criteria: Caches feed queries by spatial grid cells with 60s TTL; invalidates on new emergency publications.
+305,5,Task,MOH-305: Latency & Load Benchmarking,devops,5,"Acceptance Criteria: K6 load tests demonstrate p95 read latency < 250ms at 2,500 concurrent requests."
+306,6,Story,MOH-306: i18n Localization Infrastructure,frontend-angular,5,"Acceptance Criteria: Transloco / @angular/localize integrated with full translations for English, Hindi, and Marathi."
+307,6,Story,MOH-307: Language Selector Switcher,frontend-angular,2,Acceptance Criteria: Persistent language switcher instantly updates application strings without page reloads.
+308,6,Story,MOH-308: TTS Audio Brief Player Component,frontend-angular,5,Acceptance Criteria: Sticky audio bar plays synthesized speech of top local stories with play/pause and scrub controls.
+309,6,Task,MOH-309: Backend Localization & TTS Pipeline,backend-nestjs,5,Acceptance Criteria: Provides localized headlines and integrates cloud TTS audio synthesis endpoint for top stories.
