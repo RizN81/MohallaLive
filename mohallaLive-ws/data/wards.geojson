@@ -1,0 +1,29 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "name": "Placeholder Ward 1" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[73.76, 19.98], [73.80, 19.98], [73.80, 20.02], [73.76, 20.02], [73.76, 19.98]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Placeholder Ward 2" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[73.80, 19.98], [73.84, 19.98], [73.84, 20.02], [73.80, 20.02], [73.80, 19.98]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Placeholder Ward 3" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[73.76, 19.94], [73.80, 19.94], [73.80, 19.98], [73.76, 19.98], [73.76, 19.94]]]
+      }
+    }
+  ]
+}

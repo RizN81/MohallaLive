@@ -3,7 +3,8 @@
   "version": "0.0.0",
   "license": "MIT",
   "scripts": {
-    "db:indexes": "ts-node -r tsconfig-paths/register --project tools/tsconfig.json tools/db/sync-indexes.ts"
+    "db:indexes": "cross-env TS_NODE_PROJECT=tools/tsconfig.json ts-node -r tsconfig-paths/register tools/db/sync-indexes.ts",
+    "db:seed-wards": "cross-env TS_NODE_PROJECT=tools/tsconfig.json ts-node -r tsconfig-paths/register tools/db/seed-wards.ts"
   },
   "private": true,
   "devDependencies": {
@@ -35,6 +36,7 @@
     "@types/node": "^22.20.7",
     "@typescript-eslint/utils": "^8.58.0",
     "angular-eslint": "^22.5.0",
+    "cross-env": "^10.1.0",
     "dotenv": "^18.0.10",
     "eslint": "^10.0.0",
     "eslint-config-prettier": "^10.0.0",
@@ -74,6 +76,7 @@
     "class-validator": "^0.15.1",
     "firebase-admin": "^14.5.1",
     "helmet": "^8.3.0",
+    "mongodb-memory-server": "^11.4.0",
     "mongoose": "^9.13.2",
     "reflect-metadata": "^0.2.0",
     "rxjs": "~7.8.0"

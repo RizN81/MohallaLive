@@ -2,6 +2,7 @@
 import { ArticleStatus, Category, Urgency } from '@mohalla-live-ws/shared-types';
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Types } from 'mongoose';
+import { PointProp } from '../../common/geo.schemas';
 @Schema({ collection: 'news_articles', timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } })
 export class Article {
   @Prop({ type: Types.ObjectId, ref: 'User', required: true }) author_id: Types.ObjectId;
@@ -10,8 +11,7 @@ export class Article {
   @Prop() body: string;
   @Prop({ enum: Object.values(Category), required: true }) category: Category;
   @Prop({ enum: Object.values(Urgency), default: Urgency.Low }) urgency: Urgency;
-  @Prop({ type: { type: String, enum: ['Point'], required: true }, coordinates: { type: [Number], required: true } , _id: false })
-  location: { type: 'Point'; coordinates: [number, number] };
+  @Prop(PointProp) location: { type: 'Point'; coordinates: [number, number] };
   @Prop() locality_name: string;
   @Prop() ward_name: string;
   @Prop() city: string;

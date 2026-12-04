@@ -1,3 +1,4 @@
+import { WardsModule } from "./wards/wards.module";
 import { Module } from "@nestjs/common";
 import { ConfigModule, ConfigService } from "@nestjs/config";
 import { MongooseModule } from "@nestjs/mongoose";
@@ -9,6 +10,7 @@ import { VerificationsModule } from "./verifications/verifications.module";
 
 @Module({
   imports: [
+    WardsModule,
     AlertsModule,
     VerificationsModule,
     ArticlesModule,

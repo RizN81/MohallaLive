@@ -1,6 +1,10 @@
 {
   "extends": "../tsconfig.base.json",
   "compilerOptions": {
+    "baseUrl": "..",
+    "paths": {
+      "@mohalla-live-ws/shared-types": ["libs/shared-types/src/index.ts"]
+    },
     "module": "commonjs",
     "moduleResolution": "node",
     "target": "es2021",
@@ -8,9 +12,15 @@
     "esModuleInterop": true,
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
+    "useDefineForClassFields": false,
     "strict": true,
-    "skipLibCheck": true,
-    "noEmit": true
+    "strictPropertyInitialization": false,
+    "skipLibCheck": true
   },
-  "include": ["./**/*.ts", "../apps/api/src/**/*.schema.ts", "../apps/api/src/**/geo.schemas.ts"]
+  "include": [
+    "./**/*.ts",
+    "../apps/api/src/**/*.schema.ts",
+    "../apps/api/src/**/geo.schemas.ts",
+    "../libs/shared-types/src/**/*.ts"
+  ]
 }
