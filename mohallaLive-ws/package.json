@@ -2,7 +2,9 @@
   "name": "@mohalla-live-ws/source",
   "version": "0.0.0",
   "license": "MIT",
-  "scripts": {},
+  "scripts": {
+    "db:indexes": "ts-node -r tsconfig-paths/register --project tools/tsconfig.json tools/db/sync-indexes.ts"
+  },
   "private": true,
   "devDependencies": {
     "@angular-devkit/core": "~22.2.0",
@@ -30,9 +32,10 @@
     "@schematics/angular": "~22.2.0",
     "@swc/helpers": "~0.5.18",
     "@types/jest": "~30.0.0",
-    "@types/node": "^22.0.0",
+    "@types/node": "^22.20.7",
     "@typescript-eslint/utils": "^8.58.0",
     "angular-eslint": "^22.5.0",
+    "dotenv": "^18.0.10",
     "eslint": "^10.0.0",
     "eslint-config-prettier": "^10.0.0",
     "eslint-plugin-playwright": "^1.6.2",
@@ -43,7 +46,8 @@
     "jest-util": "~30.3.0",
     "nx": "24.1.0",
     "ts-jest": "^29.4.7",
-    "ts-node": "10.9.1",
+    "ts-node": "^10.9.1",
+    "tsconfig-paths": "^4.2.0",
     "tslib": "^2.3.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.58.0",
